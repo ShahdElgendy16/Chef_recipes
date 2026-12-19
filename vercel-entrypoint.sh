@@ -4,7 +4,7 @@ cd /app
 
 if [ ! -f .env ]; then cp .env.example .env; fi
 
-export APP_NAME=${APP_NAME:-Chef Recipes}
+export APP_NAME="${APP_NAME:-Chef Recipes}"
 export APP_ENV=${APP_ENV:-production}
 export APP_DEBUG=${APP_DEBUG:-false}
 export DB_CONNECTION=${DB_CONNECTION:-sqlite}
@@ -26,7 +26,7 @@ set_env() {
     fi
   fi
 }
-set_env APP_NAME "$APP_NAME"
+set_env APP_NAME "\"$APP_NAME\""
 set_env APP_ENV "$APP_ENV"
 set_env APP_DEBUG "$APP_DEBUG"
 set_env APP_URL "$APP_URL"
