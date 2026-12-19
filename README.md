@@ -26,3 +26,8 @@ php artisan migrate
 npm install && npm run build
 php artisan serve
 ```
+
+## Live demo
+
+https://chef-recipes-shahd.vercel.app/ — choose **User** and sign in with the name `Demo User` to browse the seeded demo recipes.
+
