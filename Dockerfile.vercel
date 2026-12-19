@@ -1,0 +1,36 @@
+FROM dunglas/frankenphp:1-php8.2
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git unzip nodejs npm sqlite3 \
+    && install-php-extensions \
+        pdo_sqlite \
+        pdo_mysql \
+        mbstring \
+        exif \
+        pcntl \
+        bcmath \
+        gd \
+        zip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+COPY . /app
+
+RUN composer install --no-dev --optimize-autoloader --no-interaction \
+    && npm install --no-audit --no-fund \
+    && npm run build \
+    && cp .env.example .env \
+    && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && chown -R www-data:www-data /app/storage /app/bootstrap/cache /app/.env \
+    && chmod +x /app/vercel-entrypoint.sh
+
+COPY Caddyfile /etc/frankenphp/Caddyfile
+
+USER www-data
+
+EXPOSE 80
+ENTRYPOINT ["/app/vercel-entrypoint.sh"]
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
